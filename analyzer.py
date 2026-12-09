@@ -59,9 +59,16 @@ else:
                 print(f"{status}: {count}")
             print("Загружено заявок:", len(loaded_requests))
             print("Проверка полной сводки прошла")
+            with open("report.json", "w", encoding="utf-8") as file:
+                json.dump(stats, file, ensure_ascii=False, indent=2)
+            saved_stats = load_requests("report.json")
+            assert saved_stats == stats, "Сохранённый отчёт отличается от сводки"
+            print("Отчёт сохранён и проверен")
     else:
         print("Ошибка: в JSON ожидается список заявок")
-  
+    
+
+
   
     
     
