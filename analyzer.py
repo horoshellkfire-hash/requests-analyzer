@@ -1,43 +1,19 @@
 import json
-
-def load_requests(filename):
-    with open(filename, "r", encoding="utf-8") as file:
-        loaded_requests = json.load(file)
-    return loaded_requests
-
-
-def count_by_status(loaded_requests):
-    count_new = 0
-    count_inwork = 0
-    count_ready = 0
-    not_status = 0
-    status_x = 0
-    unknow_status = 0
-    status_none = 0
-    for request in loaded_requests:
-        if "status" not in request:
-            not_status +=1
-            continue
-        elif request["status"] is None:
-            status_none +=1
-            continue
-        elif request["status"] == "":
-            status_x += 1
-            continue
-        if request["status"] == "новая":
-            count_new += 1
-        elif request["status"] == "готово":
-            count_ready += 1
-        elif request["status"] == "в работе":
-            count_inwork +=1
-        else:
-            unknow_status += 1
-    return {"новая": count_new, "в работе": count_inwork, "готово": count_ready, "без статуса": not_status, "пустой статус": status_x, "неизвестный статус": unknow_status, "статус null": status_none}
-
-
-if __name__ == "__main__":
+import argparse
+from status_counts import count_by_status
+def main():
+    parser = argparse.ArgumentParser(description="Анализатор заявок из JSON")
+    parser.add_argument(
+        "filename",
+        nargs="?",
+        default="lesson_21_requests.json",
+        help="Путь к JSON-файлу с заявками",
+    )
+    args = parser.parse_args()
+    filename = args.filename
+    
     try:
-        loaded_requests = load_requests("lesson_21_requests.json")
+        loaded_requests = load_requests(filename)
     except FileNotFoundError:
         print("Файл с заявками не найден")
     except json.JSONDecodeError:
@@ -69,9 +45,12 @@ if __name__ == "__main__":
                 print("Отчёт сохранён и проверен")
         else:
             print("Ошибка: в JSON ожидается список заявок")
-    
+
+def load_requests(filename):
+    with open(filename, "r", encoding="utf-8") as file:
+        loaded_requests = json.load(file)
+    return loaded_requests
 
 
-  
-    
-    
+if __name__ == "__main__":
+    main()

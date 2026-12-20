@@ -3,6 +3,7 @@ import unittest
 from analyzer import count_by_status
 
 
+
 class TestCountByStatus(unittest.TestCase):
     def test_mixed_requests(self):
         requests = [
